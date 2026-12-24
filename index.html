@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0e7c6b" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<title>USAT 30-Day Plan</title>
+<style>
+  :root{
+    --bg:#edf1f6; --card:#ffffff; --card2:#f4f7fb; --ink:#152238; --muted:#5a6b82;
+    --line:#d7e0ec; --accent:#0e7c6b; --accent-ink:#ffffff; --amber:#b45309;
+    --verbal:#2563eb; --quant:#0e7c6b; --subject:#7c3aed; --essay:#d97706; --mock:#be123c; --light:#64748b;
+    --chip:#e3ebf5; --today:#0e7c6b; --shadow:0 8px 28px rgba(21,34,56,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1120; --card:#121c2e; --card2:#0f1828; --ink:#e9eff8; --muted:#a3b3c8;
+      --line:#263650; --accent:#2dd4bf; --accent-ink:#06231f; --amber:#fbbf24;
+      --verbal:#60a5fa; --quant:#2dd4bf; --subject:#a78bfa; --essay:#fbbf24; --mock:#fb7185; --light:#94a3b8;
+      --chip:#1b2a44; --today:#2dd4bf; --shadow:0 8px 28px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:17px; line-height:1.55;
+    padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px);
+  }
+  main{max-width:880px;margin:0 auto;padding:20px 16px 8px}
+  h1,h2,h3{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.2;margin:0}
+  h1{font-size:clamp(30px,7vw,46px);font-weight:800;letter-spacing:-.02em}
+  h2{font-size:23px;font-weight:700;margin-bottom:10px}
+  p{margin:0 0 10px}
+  .muted{color:var(--muted)}
+  .small{font-size:14.5px}
+  .hero{padding:14px 2px 6px}
+  .hero .dates{font-weight:700;color:var(--accent);margin-bottom:8px}
+  .hero p.lead{font-size:19px;max-width:34em;margin-top:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+  .chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14.5px;font-weight:700}
+  .chip b{color:var(--accent)}
+  section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+  /* paper map bar */
+  .bar{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:14px 0 10px;border:1px solid var(--line)}
+  .bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;min-width:0}
+  .bar .v{background:var(--verbal);flex:20}.bar .q{background:var(--quant);flex:25}
+  .bar .s{background:var(--subject);flex:30}.bar .e{background:var(--essay);flex:25}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:15px}
+  .legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
+  .legend .v::before{background:var(--verbal)}.legend .q::before{background:var(--quant)}
+  .legend .s::before{background:var(--subject)}.legend .e::before{background:var(--essay)}
+  .path{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:16px}
+  .path b{font-family:system-ui,sans-serif}
+  /* rules */
+  .rules{display:grid;gap:12px;margin-top:6px}
+  @media(min-width:640px){.rules{grid-template-columns:1fr 1fr}}
+  .rule{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .rule h3{font-size:17px;margin-bottom:4px}
+  .rule p{margin:0;font-size:15.5px;color:var(--muted)}
+  .rule .big{font-family:system-ui,sans-serif;font-size:26px;font-weight:800;color:var(--accent);display:block}
+  /* chain */
+  .chain{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 4px}
+  .dot{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card2);
+       display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--muted)}
+  .dot.test{border-color:var(--mock);color:var(--mock)}
+  .dot.today{background:var(--today);border-color:var(--today);color:var(--accent-ink)}
+  /* stream picker */
+  .streams{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  button{font:inherit;cursor:pointer}
+  .stream-btn{min-height:44px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);
+              background:var(--card2);color:var(--ink);font-weight:700;font-size:15.5px}
+  .stream-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .stream-note{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 16px;font-size:15.5px}
+  /* week jump */
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+  .jump a{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border-radius:999px;
+          background:var(--card);border:1.5px solid var(--line);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+  .week-head{margin:30px 2px 4px}
+  .week-head h2{margin-bottom:2px}
+  .week-head p{color:var(--muted);font-size:15.5px;margin:0}
+  /* day cards */
+  details.day{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+  details.day.today{border:2px solid var(--today)}
+  details.day summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;gap:13px;align-items:flex-start;min-height:44px}
+  details.day summary::-webkit-details-marker{display:none}
+  .daynum{flex:0 0 auto;width:46px;height:46px;border-radius:13px;background:var(--chip);
+          display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+  .daynum b{font-family:system-ui,sans-serif;font-size:17px}
+  .daynum span{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  details.day.today .daynum{background:var(--today);color:var(--accent-ink)}
+  details.day.today .daynum span{color:var(--accent-ink)}
+  .daymeta{flex:1;min-width:0}
+  .daymeta .date{font-size:13.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .daymeta .focus{font-weight:800;font-size:17.5px;line-height:1.3}
+  .tag{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+       padding:2px 9px;border-radius:999px;color:#fff;margin-top:5px}
+  .tag.verbal{background:var(--verbal)}.tag.quant{background:var(--quant)}.tag.subject{background:var(--subject)}
+  .tag.essay{background:var(--essay)}.tag.mock{background:var(--mock)}.tag.light{background:var(--light)}
+  .mins{flex:0 0 auto;font-weight:800;color:var(--muted);font-size:14.5px;text-align:right;padding-top:3px}
+  .daybody{padding:2px 16px 16px 75px}
+  @media(max-width:520px){.daybody{padding-left:16px}}
+  .daybody ul{margin:4px 0 12px;padding-left:20px}
+  .daybody li{margin:5px 0}
+  .daybody .note{font-size:15px;color:var(--muted)}
+  .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+  .btn{min-height:48px;padding:11px 18px;border-radius:13px;border:none;font-weight:800;font-size:15.5px}
+  .btn.primary{background:var(--accent);color:var(--accent-ink)}
+  .btn.ghost{background:var(--card2);border:1.5px solid var(--line);color:var(--ink)}
+  .btn:active{transform:scale(.98)}
+  a{color:var(--accent);font-weight:700}
+  .foot{color:var(--muted);font-size:14.5px;margin:26px 2px 10px}
+  .foot li{margin:4px 0}
+  /* bottom bar */
+  .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);
+             border-top:1px solid var(--line);
+             padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottombar .inner{max-width:880px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .bottombar .where{flex:1;min-width:0;font-weight:800;font-size:15px;line-height:1.3}
+  .bottombar .where span{display:block;font-weight:600;color:var(--muted);font-size:13.5px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:110px;z-index:30;
+         background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:13px;font-weight:700;font-size:15px;
+         opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="dates">Fri 25 Dec 2026 &rarr; Sat 23 Jan 2027</p>
+    <h1>30 days. One small win every day.</h1>
+    <p class="lead">Farrakh, this is your USAT plan. No books to buy, no paid course — just your phone, a pen, and rough paper. Most days are 45–60 minutes, split into two short sittings if you like.</p>
+    <div class="chips">
+      <span class="chip">Your start: <b>80%</b> on Day 0 practice (20/25)</span>
+      <span class="chip">Target: <b>50+</b> to qualify</span>
+      <span class="chip">Stretch: <b>65</b></span>
+    </div>
+  <p style="margin-top:14px"><button id="installBtn" class="btn primary" hidden>Install app (works offline)</button></p>
+  </header>
+
+  <section class="card" aria-label="The paper">
+    <h2>What the paper looks like — 100 marks</h2>
+    <p class="muted">Part I: 75 MCQs in 100 minutes. Part II: 2 short essays in 40 minutes — one argument essay (15 marks), one narrative/story essay (10 marks). You can write the essays in <b>English or Urdu</b>.</p>
+    <div class="bar" role="img" aria-label="Verbal 20 marks, Quantitative 25, Subjects 30, Essays 25">
+      <div class="v">20</div><div class="q">25</div><div class="s">30</div><div class="e">25</div>
+    </div>
+    <div class="legend">
+      <span class="v">Verbal reasoning (English) — 20</span>
+      <span class="q">Quantitative reasoning (maths) — 25</span>
+      <span class="s">Your stream subjects — 30</span>
+      <span class="e">Two essays — 25</span>
+    </div>
+    <div class="path">
+      <b>The good news:</b> 70 of the 100 marks are the same for everyone — English, maths reasoning, and essays. That is where this plan spends most days.<br>
+      <b>One path to 50+:</b> 30 of 45 reasoning MCQs + 10 of 30 subject MCQs + 13 of 25 essay marks = <b>53</b>. You do not need to be perfect anywhere.
+    </div>
+  </section>
+
+  <section class="card" aria-label="Consistency rules">
+    <h2>The consistency system</h2>
+    <p class="muted">You said consistency is the hard part — so the plan is built for bad days, not just good days.</p>
+    <div class="rules">
+      <div class="rule">
+        <span class="big">10 minutes</span>
+        <h3>The minimum day</h3>
+        <p>Tired, busy, no mood? Do only 10 tap-MCQs. The day still counts. A small day beats a skipped day.</p>
+      </div>
+      <div class="rule">
+        <span class="big">Never twice</span>
+        <h3>Miss a day? No debt</h3>
+        <p>Never miss two days in a row. And never double up to "catch up" — just do the next day. No punishment, no backlog.</p>
+      </div>
+      <div class="rule">
+        <span class="big">Same time</span>
+        <h3>One anchor time</h3>
+        <p>Pick one time and keep it for 30 days — after breakfast, or 9 PM, whatever fits your day. Set a phone alarm with the label "USAT Day".</p>
+      </div>
+      <div class="rule">
+        <span class="big">Report daily</span>
+        <h3>Send Muse your score</h3>
+        <p>Every day, send one line: "Day 4 done, 17/25." Muse keeps your record, so you can see the chain growing. Each day below has copy buttons for this.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:18px;font-size:17px">Your 30-day chain <span class="muted small">(pink = Thursday test days)</span></h3>
+    <div class="chain" id="chain" aria-label="30 day chain"></div>
+    <p class="small muted" id="chainNote"></p>
+  </section>
+
+  <section class="card" aria-label="Your stream">
+    <h2>Your subject stream</h2>
+    <p class="muted">The last 30 MCQs depend on your Intermediate subjects. Tap yours and the subject days below will name your subjects. Not sure? Leave it — confirm from your FSc subjects with Muse before you register, because the category cannot be changed after submitting the form.</p>
+    <div class="streams" id="streams" role="group" aria-label="Choose your stream"></div>
+    <div class="stream-note" id="streamNote"></div>
+  </section>
+
+  <nav class="jump" aria-label="Jump to week">
+    <a href="#todayAnchor" id="jumpToday">Go to today</a>
+    <a href="#week1">Week 1 · Restart</a>
+    <a href="#week2">Week 2 · Build</a>
+    <a href="#week3">Week 3 · Speed</a>
+    <a href="#week4">Exam mode</a>
+  </nav>
+
+  <div id="plan"></div>
+  <noscript><p class="card" style="padding:16px">Turn on JavaScript to see the 30 days, or ask Muse for today's plan in chat.</p></noscript>
+
+  <section class="card" aria-label="After day 30">
+    <h2>After Day 30</h2>
+    <p>You finish on <b>Saturday 23 January</b>. The exact USAT test date for the next sitting is announced by HEC's Education Testing Council — it was not listed yet when this plan was made, so watch <a href="https://etc.hec.gov.pk/">etc.hec.gov.pk</a> or ask Muse to check. Do not pay any person or shop for registration; it is done online on that portal.</p>
+    <p>Until the test date comes: two timed mocks a week (for example Monday and Thursday), review only the wrong answers, and keep the daily 10-minute minimum on other days. That holds your level without burning you out.</p>
+    <p class="muted small">Hungary note: if you decide to apply for Stipendium Hungaricum, both portals close <b>Friday 15 January 2027</b> — HEC portal 4:00 PM PKT, Hungarian portal 6:00 PM PKT. This plan puts your decision on Day 20 (13 January) so it is never a last-minute rush. Applying is your choice; the study helps either way.</p>
+  </section>
+
+  <div class="foot">
+    <p><b>Sources &amp; checking:</b></p>
+    <ul>
+      <li>Paper pattern and section weights follow HEC's USAT content weightage sheet: <a href="https://www.hec.gov.pk/english/services/students/etc/PublishingImages/Content%20Weightages%20for%20%28USAT%29.pdf">HEC USAT content weightages (PDF)</a>.</li>
+      <li>Registration and test dates: <a href="https://etc.hec.gov.pk/">etc.hec.gov.pk</a> — always confirm the current advertisement there; dates and fees can change.</li>
+      <li>Each day's quiz: tap "Copy start message" on the day, paste it to Muse, and you get tap-answer MCQs that tell you right or wrong instantly — the way you like to practise.</li>
+    </ul>
+  </div>
+</main>
+
+<div class="bottombar">
+  <div class="inner">
+    <div class="where" id="where">Your 30-day plan<span id="whereSub"></span></div>
+    <button class="btn primary" id="todayBtn" type="button">Go to today</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var START = new Date(2026, 11, 25); // Fri 25 Dec 2026, local time
+  var DAY_MS = 86400000;
+
+  var STREAMS = {
+    unsure:{label:"Not sure yet", s:["Subject 1","Subject 2","Subject 3"],
+      note:"Subject days will say Subject 1 / 2 / 3 for now. Tell Muse your FSc subjects and we will lock your exact category before registration."},
+    e:{label:"Pre-Engineering", s:["Physics","Chemistry","Mathematics"],
+      note:"USAT-E: Physics 10 + Chemistry 10 + Mathematics 10 = 30 subject MCQs."},
+    m:{label:"Pre-Medical", s:["Biology","Physics","Chemistry"],
+      note:"USAT-M: Biology 14 + Physics 8 + Chemistry 8 = 30 subject MCQs. Biology carries the most — give it the most subject time."},
+    cs:{label:"Computer Science", s:["Computer Science","Physics","Mathematics"],
+      note:"USAT-CS: Computer Science 14 + Physics 8 + Mathematics 8 = 30 subject MCQs."},
+    a:{label:"Arts / Humanities", s:["Islamiat or Ethics","Pakistan Studies","General Knowledge"],
+      note:"USAT-A: Islamiat or Ethics 10 + Pakistan Studies 10 + General Knowledge 10 = 30 subject MCQs."},
+    gs:{label:"General Science", s:["Mathematics","Statistics","Economics"],
+      note:"USAT-GS: Mathematics 10 + Statistics 10 + Economics 10 = 30 subject MCQs."},
+    com:{label:"Commerce", s:["Accounting","Commerce","Economics"],
+      note:"USAT-COM: Accounting 10 + Commerce 10 + Economics 10 = 30 subject MCQs."}
+  };
+  var stream = "unsure";
+
+  // tag: verbal | quant | subject | essay | mock | light
+  var WEEKS = [
+    {id:"week1", title:"Week 1 · Restart", sub:"25–31 December — build the habit, wake up the basics. Easy first, on purpose.", days:[
+      {focus:"English words: synonyms, antonyms, sentence completion", tag:"verbal", mins:"45 min",
+       tasks:["Warm-up: 10 mixed tap-MCQs, no timer.","Main: 15 verbal MCQs — synonyms/antonyms (4 in the paper) and sentence completion (6 in the paper).","Save 5 new words in your phone notes with one short meaning each."],
+       note:"Day 1 is light on purpose. Finishing Day 1 matters more than a high score."},
+      {focus:"Maths: percentages", tag:"quant", mins:"35 min",
+       tasks:["First: finish your DigiSkills Hands-on Exercise 1 — it is due tonight, 26 Dec, 11:59 PM.","Then 15 percentage MCQs. Learn the shortcuts: 10% = divide by 10, 25% = divide by 4, 50% = half.","Rough paper allowed — the real test has no calculator, so practise by hand."],
+       note:"Short day because of the DigiSkills deadline. It still counts fully."},
+      {focus:"Maths: ratio, average, fractions", tag:"quant", mins:"50 min",
+       tasks:["10 warm-up MCQs from Days 1–2 (repeat beats new).","15 new MCQs: ratio and proportion, averages, fractions and decimals.","Review only the wrong ones. Write the correct method in one line each."],
+       note:"Arithmetic is 6 of the 25 maths MCQs — the biggest single maths topic."},
+      {focus:"English: analogies", tag:"verbal", mins:"45 min",
+       tasks:["Learn the 5 common links: opposite, part–whole, cause–effect, worker–tool, degree (warm : hot).","20 analogy MCQs. Say the link in your head before you tap.","Note any pair you got wrong and why."],
+       note:"Analogies are 5 of the 20 English MCQs. The trick is naming the link first."},
+      {focus:"Essay start: outline only, pick your language", tag:"essay", mins:"40 min",
+       tasks:["Topic: \u201CMobile phones help students learn.\u201D Write only an outline: your opinion, 2 reasons, 1 example, ending line. No full essay today.","Try the outline in English, then say it in Urdu. Pick the language that feels easier — both are allowed in the test.","Finish with 10 verbal MCQs."],
+       note:"Short writing, outline first. Essays are 25 marks — the outline is where those marks are won."},
+      {focus:"Subject check: where do you stand?", tag:"subject", mins:"50 min",
+       tasks:["10 MCQs each from {S1}, {S2} and {S3} — 30 total, no timer.","Do not study first. This is a measuring day, not a test of your worth.","Send Muse the three scores. The weakest subject gets extra days later."],
+       note:"Six years away from college books is normal here. We just need the map."},
+      {focus:"Thursday test 1: mini-mock, English + maths", tag:"mock", mins:"60 min",
+       tasks:["45 MCQs timed at 60 minutes: 20 verbal + 25 quantitative, like the real paper's common part.","Mark answers on rough paper as you go — the real test is paper-based, so practise that feel.","Score it, then review wrong answers only. Send Muse your score out of 45."],
+       note:"First test day. Whatever the score, now we know your real starting line."}
+    ]},
+    {id:"week2", title:"Week 2 · Build", sub:"1–7 January — new topics, first full mock on Thursday.", days:[
+      {focus:"English: reading comprehension", tag:"verbal", mins:"40 min",
+       tasks:["Method: read the questions first, then hunt the answers in the passage. Do not read every word slowly.","3 short passages, 15 MCQs total.","For each wrong answer, find the exact line in the passage that proves the right one."],
+       note:"Comprehension is 5 MCQs. Questions-first saves real time in the paper."},
+      {focus:"Maths: algebra and functions", tag:"quant", mins:"50 min",
+       tasks:["Revise: simplifying expressions, factorisation, and f(x) — putting a number into a formula.","25 MCQs, rough paper for every question.","Write the 3 formulas you forgot into your notes."],
+       note:"Algebra and functions: 4 of the 25 maths MCQs."},
+      {focus:"Subject deep day: {S1}", tag:"subject", mins:"55 min",
+       tasks:["First 15 minutes: list the core topics and formulas of {S1} from memory. Gaps in the list are your study list.","20 {S1} MCQs.","Review wrong ones and add missing formulas to your notes."],
+       note:"One subject at a time. Depth beats touching everything lightly."},
+      {focus:"Maths: geometry", tag:"quant", mins:"50 min",
+       tasks:["Angles, triangles, circles, area and perimeter — draw every question, even a rough sketch.","20 MCQs.","Make a one-page formula list in your phone notes: triangle, circle, rectangle, cylinder."],
+       note:"Geometry is only 3 MCQs, but they are very learnable marks."},
+      {focus:"English timed: full verbal section pace", tag:"verbal", mins:"45 min",
+       tasks:["20 verbal MCQs in 25 minutes — real paper pace (100 minutes for 75 MCQs).","If a question takes over a minute, guess, mark it, move on. Come back only if time remains.","Review: was each mistake knowledge, or speed? Tell Muse which."],
+       note:"Learning to skip is a skill. One stuck question must not eat three easy ones."},
+      {focus:"Subjects: {S2} + {S3}", tag:"subject", mins:"55 min",
+       tasks:["15 MCQs from {S2}, then 15 from {S3}.","Keep a running list: topics that repeat in questions are topics the test loves.","Review wrong answers only."],
+       note:"By today you have touched every part of the paper at least twice."},
+      {focus:"Thursday test 2: first full mock — 75 MCQs", tag:"mock", mins:"100 min",
+       tasks:["Full Part I: 75 MCQs in 100 minutes (20 verbal + 25 quantitative + 30 subjects). One break in the middle is allowed this first time.","Score by section, not just total: verbal /20, quantitative /25, subjects /30.","Send Muse all three section scores. Week 3 repairs the weakest section."],
+       note:"Aim for this mock: 35+ of 75. It is a measuring day, not judgement day."}
+    ]},
+    {id:"week3", title:"Week 3 · Speed", sub:"8–14 January — timed practice, essay writing, and your Hungary decision.", days:[
+      {focus:"Maths: equations", tag:"quant", mins:"50 min",
+       tasks:["Linear equations, two equations together, quadratic equations and their roots.","25 MCQs. Check each answer by putting it back into the question when time allows.","Note the one equation type that slows you most."],
+       note:"Equations: 3 MCQs, and they also help algebra questions."},
+      {focus:"Essay: narrative (story) writing", tag:"essay", mins:"45 min",
+       tasks:["Topic: \u201CA day I learned something difficult.\u201D Outline in 3 minutes: beginning, problem, what changed, ending.","Write 150–200 words in 20 minutes, in the language you picked on Day 5. Short paragraphs.","Finish with 10 verbal MCQs."],
+       note:"The story essay is 10 marks. A clear, finished short story beats a long unfinished one."},
+      {focus:"Repair day: your weakest subject", tag:"subject", mins:"55 min",
+       tasks:["Take the weakest subject from Thursday's mock scores.","25 MCQs from that subject only, topic by topic.","Re-do yesterday's wrong questions at the end — getting them right now is the proof it stuck."],
+       note:"This day is personal — it fixes your actual weak spot, not a general list."},
+      {focus:"Maths: statistics and probability basics", tag:"quant", mins:"50 min",
+       tasks:["Mean, median, mode, range; reading simple graphs and tables; basic probability (favourable ÷ total).","20 MCQs.","Hungary check-in (10 min): message Muse — documents ready or not, questions left. No decision needed today."],
+       note:"Statistics: 3 MCQs, mostly formula marks. Very winnable."},
+      {focus:"Maths: mental maths and word problems, timed", tag:"quant", mins:"50 min",
+       tasks:["Speed–distance–time, work-rate, number series, estimation without calculator.","25 MCQs timed at 33 minutes — real quantitative pace.","Learn 2 shortcuts from your mistakes and write them down."],
+       note:"Scenario/mental maths is 6 MCQs — tied for the biggest maths topic."},
+      {focus:"Decision day: Hungary — apply or not?", tag:"light", mins:"40 min",
+       tasks:["Talk it through with Muse today, two days before the 15 January deadlines — not on the last day.","If yes: start both portals today (HEC + Hungarian) so 15 January is only a final check.","Study stays light: 20 mixed MCQs, easy pace."],
+       note:"Either answer is fine. The study you have done helps for USAT and admissions either way."},
+      {focus:"Thursday test 3: full mock + essay outline", tag:"mock", mins:"110 min",
+       tasks:["75 MCQs in 100 minutes, no middle break this time.","Then 10 minutes: outline one argument essay (opinion, 2–3 reasons, answer the other side, ending).","Compare section scores with Mock 1. Send Muse both totals."],
+       note:"Aim: 38+ of 75 MCQs. With a normal essay score, that is past 50 overall."}
+    ]},
+    {id:"week4", title:"Exam mode", sub:"15–23 January — real timing, repair, confidence. No new heavy topics.", days:[
+      {focus:"Deadline day — keep it light", tag:"light", mins:"15 min",
+       tasks:["If you decided to apply for Hungary: submit before 4:00 PM (HEC portal) and 6:00 PM (Hungarian portal) today. Do not leave it to the last hour.","Study: 10 easy MCQs only. Today the minimum day is the plan.","Rest properly tonight."],
+       note:"A light day here protects both the application and the chain."},
+      {focus:"Repair: weakest section from Mock 2", tag:"subject", mins:"55 min",
+       tasks:["Look at Thursday's section scores. Pick the weakest section — verbal, quantitative, or subjects.","30 MCQs from that section only.","End by re-doing 5 questions you got wrong on Thursday."],
+       note:"One section, full focus. This is how scores jump in the final week."},
+      {focus:"Essay full practice: both essays, timed", tag:"essay", mins:"50 min",
+       tasks:["Argument essay in 25 minutes: pick 1 of 3 topics Muse gives you, outline 3 minutes, then write.","Narrative essay in 15 minutes: outline, then a short finished story.","That is the real 40-minute Part II. Send Muse a photo or the text if you want feedback."],
+       note:"Finishing both essays inside 40 minutes is the whole goal today."},
+      {focus:"Pace training: verbal + quantitative at paper speed", tag:"quant", mins:"60 min",
+       tasks:["25 quantitative MCQs in 33 minutes.","Short break, then 20 verbal MCQs in 27 minutes.","Practise the skip rule: over 1 minute on one question = guess, mark, move."],
+       note:"Speed is now worth more than new topics."},
+      {focus:"Subject sprint: 30 MCQs timed", tag:"subject", mins:"50 min",
+       tasks:["30 subject MCQs ({S1} + {S2} + {S3}) in 40 minutes — real pace.","Score each subject separately.","Revise only the formulas/topics behind your wrong answers."],
+       note:"Aim: 12+ of 30 here. With strong reasoning and essays, that clears 50."},
+      {focus:"Full exam rehearsal: Part I + Part II", tag:"mock", mins:"140 min",
+       tasks:["The whole paper, real timing: 75 MCQs in 100 minutes, then both essays in 40 minutes.","Paper and pen, answers marked on a list like the real answer sheet. Phone only for the timer and questions.","Score everything. Send Muse: MCQ total /75 and how the essays felt."],
+       note:"This is the closest day to the real test. After today, nothing in the hall will surprise you."},
+      {focus:"Review only: wrong answers and your lists", tag:"light", mins:"40 min",
+       tasks:["Re-do only the questions you got wrong in the rehearsal.","Read your three lists: new words, maths formulas, essay outlines.","No new topics today. Light and early finish."],
+       note:"Reviewing mistakes is where the last marks hide."},
+      {focus:"Final confidence mock: English + maths", tag:"mock", mins:"60 min",
+       tasks:["45 common MCQs (20 verbal + 25 quantitative) in 60 minutes.","Compare with Day 7's mini-mock — same format, 22 days apart. See the growth.","Stop studying by evening. Pack: CNIC, roll number slip when it comes, pens, clipboard."],
+       note:"Aim: beat your Day 7 score. That number is your proof of consistency."},
+      {focus:"Finish line: lists, registration check, next step", tag:"light", mins:"30 min",
+       tasks:["Read your word list, formula list and essay outlines one last time.","Check etc.hec.gov.pk with Muse: USAT registration open? Test date announced?","Agree the holding plan until the test: 2 mocks a week + 10-minute minimum days. Send Muse your final mock scores."],
+       note:"30 days done, Farrakh. The chain held — that was the real test, and you passed it."}
+    ]}
+  ];
+
+  var TAG_LABEL = {verbal:"Verbal", quant:"Quantitative", subject:"Subjects", essay:"Essay", mock:"Test day", light:"Light day"};
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+  function dateOf(dayNum){ return new Date(START.getTime() + (dayNum-1)*DAY_MS); }
+  function fmtDate(d){ return DOW[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()]; }
+  function fill(text){
+    var s = STREAMS[stream].s;
+    return text.replace(/\{S1\}/g, s[0]).replace(/\{S2\}/g, s[1]).replace(/\{S3\}/g, s[2]);
+  }
+  function esc(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+  var today = new Date(); today.setHours(0,0,0,0);
+  var startDay = new Date(START); startDay.setHours(0,0,0,0);
+  var diff = Math.round((today - startDay)/DAY_MS); // 0 = Day 1
+  var todayNum = (diff >= 0 && diff < 30) ? diff+1 : null;
+
+  // chain
+  var chain = document.getElementById("chain");
+  var chainHtml = "";
+  for (var i=1;i<=30;i++){
+    var cls = "dot" + (i%7===0 || i===27 || i===29 ? " test":"") + (i===todayNum ? " today":"");
+    chainHtml += '<span class="'+cls+'" title="Day '+i+' — '+fmtDate(dateOf(i))+'">'+i+'</span>';
+  }
+  chain.innerHTML = chainHtml;
+  var chainNote = document.getElementById("chainNote");
+  if (todayNum) chainNote.textContent = "Today is Day " + todayNum + " of 30 (" + fmtDate(dateOf(todayNum)) + "). One day at a time.";
+  else if (diff < 0) chainNote.textContent = "Starts tomorrow, Friday 25 December. Today, rest — or do a 10-minute minimum day to warm up.";
+  else chainNote.textContent = "The 30 days finished on 23 January. Holding plan: 2 mocks a week + 10-minute minimum days until the test.";
+
+  // stream picker
+  var streamsEl = document.getElementById("streams");
+  var streamNote = document.getElementById("streamNote");
+  Object.keys(STREAMS).forEach(function(key){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "stream-btn"; b.textContent = STREAMS[key].label;
+    b.setAttribute("aria-pressed", key===stream ? "true":"false");
+    b.addEventListener("click", function(){
+      stream = key;
+      Array.prototype.forEach.call(streamsEl.children, function(c){ c.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      render();
+    });
+    streamsEl.appendChild(b);
+  });
+
+  function render(){
+    streamNote.textContent = STREAMS[stream].note;
+    var html = "", dayNum = 0;
+    WEEKS.forEach(function(week){
+      html += '<div class="week-head" id="'+week.id+'"><h2>'+esc(week.title)+'</h2><p>'+esc(week.sub)+'</p></div>';
+      week.days.forEach(function(day){
+        dayNum++;
+        var isToday = dayNum === todayNum;
+        var open = isToday || (todayNum === null && diff < 0 && dayNum === 1);
+        html += '<details class="day'+(isToday?' today':'')+'"'+(open?' open':'')+(isToday?' id="todayAnchor"':'')+'>';
+        html += '<summary><span class="daynum"><span>Day</span><b>'+dayNum+'</b></span>';
+        html += '<span class="daymeta"><span class="date">'+fmtDate(dateOf(dayNum))+(isToday?' · Today':'')+'</span><br>';
+        html += '<span class="focus">'+esc(fill(day.focus))+'</span><br>';
+        html += '<span class="tag '+day.tag+'">'+TAG_LABEL[day.tag]+'</span></span>';
+        html += '<span class="mins">'+esc(day.mins)+'</span></summary>';
+        html += '<div class="daybody"><ul>';
+        day.tasks.forEach(function(t){ html += '<li>'+esc(fill(t))+'</li>'; });
+        html += '</ul><p class="note">'+esc(fill(day.note))+'</p>';
+        html += '<div class="actions">';
+        html += '<button type="button" class="btn primary" data-copy="start" data-day="'+dayNum+'" data-focus="'+esc(fill(day.focus))+'">Copy start message</button>';
+        html += '<button type="button" class="btn ghost" data-copy="report" data-day="'+dayNum+'">Copy score report</button>';
+        html += '</div></div></details>';
+      });
+    });
+    document.getElementById("plan").innerHTML = html;
+    bindCopy();
+  }
+
+  var toast = document.getElementById("toast"), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3200);
+  }
+  function copyText(text, doneMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(doneMsg); }
+      catch(e){ showToast("Copy this: " + text); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ showToast(doneMsg); }, fallback);
+    } else fallback();
+  }
+  function bindCopy(){
+    Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
+      btn.addEventListener("click", function(){
+        var d = btn.getAttribute("data-day");
+        if (btn.getAttribute("data-copy") === "start"){
+          copyText("USAT Day " + d + " — send my tap quiz: " + btn.getAttribute("data-focus"),
+                   "Copied. Paste it to Muse to start Day " + d + ".");
+        } else {
+          copyText("USAT Day " + d + " done. Score: __/__ . Hard topic: ___",
+                   "Copied. Fill your score and send it to Muse.");
+        }
+      });
+    });
+  }
+
+  // bottom bar + jump
+  var where = document.getElementById("where"), whereSub = document.getElementById("whereSub");
+  if (todayNum){
+    where.firstChild.textContent = "Today: Day " + todayNum + " of 30";
+    whereSub.textContent = fmtDate(dateOf(todayNum)) + " · minimum day = 10 MCQs";
+  } else if (diff < 0){
+    where.firstChild.textContent = "Starts Fri 25 December";
+    whereSub.textContent = "Day 1 is ready below";
+  } else {
+    where.firstChild.textContent = "30 days complete";
+    whereSub.textContent = "Holding plan: 2 mocks a week";
+  }
+  function goToday(){
+    var el = document.getElementById("todayAnchor") || document.querySelector("details.day");
+    if (el){ el.open = true; el.scrollIntoView({behavior:"smooth", block:"start"}); }
+  }
+  document.getElementById("todayBtn").addEventListener("click", goToday);
+  document.getElementById("jumpToday").addEventListener("click", function(e){ e.preventDefault(); goToday(); });
+
+  render();
+})();
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById("installBtn");if(b)b.hidden=false;});
+document.addEventListener("click",async e=>{
+  if(e.target&&e.target.id==="installBtn"&&deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;e.target.hidden=true;}
+});
+</script>
+</body>
+</html>
