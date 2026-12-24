@@ -147,6 +147,19 @@
   .quiz-progress{height:10px;background:var(--chip);border-radius:99px;overflow:hidden;margin:10px 0}
   .quiz-progress div{height:100%;background:var(--accent);width:0;transition:width .25s}
   .quiz-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  /* sample essays */
+  .essay-topics{margin:8px 0 14px;padding-left:22px}
+  .essay-topics li{margin:7px 0}
+  .urdu{direction:rtl;text-align:right;font-size:19px;line-height:2.05}
+  .urdu p{margin:0 0 12px}
+  .essay-box{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+  .essay-box h3{font-size:18px;margin-bottom:8px}
+  details.essay-sample{background:var(--card2);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+  details.essay-sample summary{cursor:pointer;padding:15px 16px;font-weight:800;min-height:44px}
+  details.essay-sample .essay-body{padding:2px 18px 16px}
+  .template{width:100%;border-collapse:collapse;margin:10px 0;font-size:15.5px}
+  .template th,.template td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  .template th{background:var(--chip)}
 </style>
 </head>
 <body>
@@ -241,8 +254,77 @@
     </div>
   </section>
 
+
+  <section class="card" id="essays" aria-label="Sample essays">
+    <h2>Sample essays — Part II (25 marks)</h2>
+    <p class="muted">In the test you write <b>2 essays in 40 minutes</b>: one argument essay (15 marks, choose 1 of 3 topics) and one narrative/story essay (10 marks, choose 1 of 3 prompts). English or Urdu — both allowed. These samples are built into this page and work offline.</p>
+    <div class="path">
+      <b>Word target: about 400 words total.</b> Argument essay ≈ <b>250 words</b> (about 25 minutes) + narrative essay ≈ <b>150–180 words</b> (about 15 minutes). A finished, clear essay beats a long unfinished one — always leave 2 minutes at the end to check.
+    </div>
+
+    <h3 style="margin-top:20px;font-size:19px">1) Argument essay — choose 1 of 3 topics</h3>
+    <ol class="essay-topics">
+      <li><b>Mobile phones help students learn.</b> Do you agree or disagree? <span class="urdu" lang="ur" dir="rtl">(موبائل فون طلبہ کی تعلیم میں مدد دیتا ہے۔ آپ متفق ہیں یا نہیں؟)</span></li>
+      <li><b>Online education can replace classroom education.</b> Give reasons for your opinion. <span class="urdu" lang="ur" dir="rtl">(آن لائن تعلیم کلاس روم کی تعلیم کی جگہ لے سکتی ہے۔)</span></li>
+      <li><b>The government should provide free internet to students.</b> Discuss. <span class="urdu" lang="ur" dir="rtl">(حکومت کو طلبہ کو مفت انٹرنیٹ فراہم کرنا چاہیے۔)</span></li>
+    </ol>
+
+    <details class="essay-sample" open>
+      <summary>Full sample argument essay — Topic 1, in Urdu (≈250 words)</summary>
+      <div class="essay-body">
+        <div class="urdu" lang="ur" dir="rtl">
+          <p>میرے خیال میں موبائل فون اگر سمجھ داری سے استعمال کیا جائے تو طلبہ کی تعلیم میں بہت مدد دیتا ہے۔ آج ایک طالب علم گھر بیٹھے کتابیں، لیکچر اور معلوماتی ویڈیوز دیکھ سکتا ہے۔ اگر کوئی سبق سمجھ نہ آئے تو وہ اسے دوبارہ سن سکتا ہے، مشکل الفاظ کے معنی تلاش کر سکتا ہے اور استاد یا ساتھیوں سے سوال پوچھ سکتا ہے۔ دیہات کے طالب علم کے لیے یہ سہولت اور بھی اہم ہے، کیونکہ ہر جگہ اچھی لائبریری یا اضافی استاد موجود نہیں ہوتا۔ اس کے علاوہ موبائل سے طالب علم اپنے نوٹس محفوظ رکھ سکتا ہے، امتحان کی تاریخیں یاد رکھ سکتا ہے اور گھر بیٹھے گروپ میں مل کر تیاری بھی کر سکتا ہے۔</p>
+          <p>دوسری طرف یہ بھی درست ہے کہ موبائل وقت ضائع کر سکتا ہے۔ کھیل، مختصر ویڈیوز اور سوشل میڈیا طالب علم کی توجہ پڑھائی سے ہٹا دیتے ہیں۔ لیکن اس کا مطلب یہ نہیں کہ موبائل خود برا ہے۔ اصل مسئلہ اس کے بے مقصد استعمال کا ہے۔ چھری سے کھانا بھی بنایا جا سکتا ہے اور نقصان بھی پہنچایا جا سکتا ہے؛ نتیجہ استعمال کرنے والے پر منحصر ہوتا ہے۔</p>
+          <p>اس لیے طلبہ کو موبائل کے لیے وقت مقرر کرنا چاہیے۔ پڑھائی کے وقت اطلاعیں بند کر دینی چاہئیں اور صرف تعلیمی مواد دیکھنا چاہیے۔ والدین اور اساتذہ بھی رہنمائی کریں تو موبائل تفریح کے بجائے علم کا ذریعہ بن سکتا ہے۔ آخر میں میرا موقف یہی ہے کہ موبائل فون تعلیم کا دشمن نہیں، بلکہ درست استعمال کی صورت میں ایک مفید ساتھی ہے۔</p>
+        </div>
+        <p class="small muted">Why this scores: clear opinion in line 1, two supporting reasons with examples, the other side answered, and a closing line that repeats the opinion. Three paragraphs is enough.</p>
+      </div>
+    </details>
+
+    <div class="essay-box">
+      <h3>Same essay — English outline (use this plan for any topic)</h3>
+      <ol class="essay-topics">
+        <li><b>Introduction (3–4 lines):</b> My opinion in the first line — “In my view, a mobile phone helps students learn if it is used wisely.”</li>
+        <li><b>Reason 1 + example:</b> Books, lectures and videos at home; replay a hard lesson; check word meanings; ask the teacher. Example: a village student with no library nearby.</li>
+        <li><b>Reason 2 + example:</b> Notes saved, exam dates remembered, group study from home.</li>
+        <li><b>Other side + answer:</b> Yes, games and social media waste time — but the problem is aimless use, not the phone itself (knife example).</li>
+        <li><b>Conclusion (3–4 lines):</b> Fix study time, turn notifications off, guidance from parents/teachers. Repeat the opinion: a helpful companion, not an enemy.</li>
+      </ol>
+    </div>
+
+    <h3 style="margin-top:20px;font-size:19px">2) Narrative essay — choose 1 of 3 prompts</h3>
+    <ol class="essay-topics">
+      <li><b>A day I will never forget.</b> <span class="urdu" lang="ur" dir="rtl">(ایک دن جو میں کبھی نہیں بھولوں گا۔)</span></li>
+      <li><b>When help arrived at the right time.</b> <span class="urdu" lang="ur" dir="rtl">(جب مدد عین وقت پر پہنچی۔)</span></li>
+      <li><b>A small mistake that taught me a big lesson.</b> <span class="urdu" lang="ur" dir="rtl">(ایک چھوٹی غلطی جس نے مجھے بڑا سبق سکھایا۔)</span></li>
+    </ol>
+
+    <details class="essay-sample" open>
+      <summary>Full sample narrative essay — Prompt 2, in Urdu (≈180 words)</summary>
+      <div class="essay-body">
+        <div class="urdu" lang="ur" dir="rtl">
+          <p>پچھلے سال گرمیوں کی ایک شام میں اپنے دوست کے ساتھ گاؤں سے واپس آ رہا تھا۔ راستے میں اچانک تیز بارش شروع ہو گئی۔ سڑک پر پانی جمع ہونے لگا اور ہماری موٹر سائیکل ایک گڑھے کے قریب بند ہو گئی۔ ارد گرد اندھیرا بڑھ رہا تھا اور موبائل کی بیٹری بھی ختم ہونے والی تھی۔ ہم دونوں پریشان تھے کہ گھر کیسے پہنچیں گے۔</p>
+          <p>اسی وقت ایک بزرگ کسان اپنی ٹریکٹر ٹرالی پر وہاں سے گزرے۔ انہوں نے ہماری حالت دیکھ کر گاڑی روکی، موٹر سائیکل ٹرالی میں رکھوائی اور ہمیں اپنے گھر لے گئے۔ ان کے گھر والوں نے ہمیں خشک کپڑے اور گرم چائے دی۔ بارش رک جانے کے بعد وہ ہمیں ہمارے گاؤں تک چھوڑ آئے۔</p>
+          <p>اس دن مجھے احساس ہوا کہ انسانیت بڑی باتوں سے نہیں، چھوٹی مدد سے ظاہر ہوتی ہے۔ وہ بزرگ ہمیں جانتے بھی نہیں تھے، پھر بھی انہوں نے اپنا وقت اور آرام قربان کیا۔ میں نے دل میں فیصلہ کیا کہ جب بھی کسی کو مشکل میں دیکھوں گا، اپنی استطاعت کے مطابق ضرور مدد کروں گا۔</p>
+        </div>
+        <p class="small muted">Why this scores: one clear story — problem, help, ending — told in order, with a lesson in the last paragraph. Past tense throughout.</p>
+      </div>
+    </details>
+
+    <h3 style="margin-top:20px;font-size:19px">Structure template — use for every essay</h3>
+    <table class="template">
+      <tr><th>Part</th><th>Argument essay (≈250 words, 25 min)</th><th>Narrative essay (≈180 words, 15 min)</th></tr>
+      <tr><td><b>Start</b></td><td>Opinion in the first line. 3–4 lines only.</td><td>When, where, who. 3–4 lines.</td></tr>
+      <tr><td><b>Middle</b></td><td>Reason 1 + example. Reason 2 + example. Other side + your answer.</td><td>The problem grows. Then what happened, step by step.</td></tr>
+      <tr><td><b>End</b></td><td>Repeat your opinion in new words. One final line.</td><td>How it ended + the lesson you learned.</td></tr>
+      <tr><td><b>Before writing</b></td><td colspan="2">3-minute outline on rough paper: opinion/story line, 2–3 points, ending line. Then write without stopping. Last 2 minutes: check spelling and full stops.</td></tr>
+    </table>
+    <p class="small muted">Practice rule: one argument + one narrative every week, timed. Write in the language that feels easier — Urdu is fully allowed. Send Muse a photo of your essay if you want checking.</p>
+  </section>
+
   <nav class="jump" aria-label="Jump to week">
     <a href="#quiz">Offline quiz</a>
+    <a href="#essays">Sample essays</a>
     <a href="#todayAnchor" id="jumpToday">Go to today</a>
     <a href="#week1">Week 1 · Restart</a>
     <a href="#week2">Week 2 · Build</a>
@@ -265,7 +347,7 @@
     <ul>
       <li>Paper pattern and section weights follow HEC's USAT content weightage sheet: <a href="https://www.hec.gov.pk/english/services/students/etc/PublishingImages/Content%20Weightages%20for%20%28USAT%29.pdf">HEC USAT content weightages (PDF)</a>.</li>
       <li>Registration and test dates: <a href="https://etc.hec.gov.pk/">etc.hec.gov.pk</a> — always confirm the current advertisement there; dates and fees can change.</li>
-      <li>Quiz is built into this page above (150+ offline MCQs, daily 25, instant correct/wrong). It works offline after first load.</li>
+      <li>Quiz and sample essays are built into this page above (150+ offline MCQs, daily 25, instant correct/wrong; Urdu sample essays with structure template). They work offline after first load.</li>
     </ul>
   </div>
 </main>
