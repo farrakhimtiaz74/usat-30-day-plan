@@ -160,6 +160,7 @@
   .template{width:100%;border-collapse:collapse;margin:10px 0;font-size:15.5px}
   .template th,.template td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
   .template th{background:var(--chip)}
+.lesson{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 12px;margin:10px 0}.lesson summary{cursor:pointer;font-weight:700}.lesson li{margin:8px 0;line-height:1.55}
 </style>
 </head>
 <body>
@@ -532,6 +533,39 @@
     streamsEl.appendChild(b);
   });
 
+var LESSONS={
+1:["Synonym = same meaning (big = large). Antonym = opposite meaning (hot ≠ cold).","He/she/it ke saath verb mein 's' lagta hai: He goes, She plays. I/you/we/they: I go, They play.","Yesterday/last week = past tense: go→went, is→was. Now/today = present.","Sentence completion mein pehle poora jumla parho, phir woh word chuno jo grammar aur meaning dono fit kare.","Quiz will ask: synonyms, antonyms, correct sentence, tense. Example: 'She ___ happy yesterday' → was."],
+2:["Percent matlab 'har 100 mein se'. 10% of 450 = 450 ka daswaan hissa = 45. Shortcut: 10% = number ÷ 10.","50% = aadha (÷2). 25% = chotha hissa (÷4). 75% = 50% + 25%.","20% of 50: 50×20÷100 = 10. Formula hamesha: number × percent ÷ 100.","Increase: 200 par 10% zyada = 200+20 = 220. Decrease: 200 par 10% kam = 180.","Quiz will ask: % of a number, discount, increase/decrease. Rough paper par pehle 10% nikalo, baaki asaan ho jata hai."],
+3:["Ratio 2:3 matlab har 5 hisso mein 2 aur 3. Total hamesha dono ko jama karke nikalo.","Average = total ÷ kitni cheezein. 10,20,30 ka average = 60÷3 = 20.","Fraction 1/2 = aadha, 1/4 = chotha. Bigger neeche wala number = chhoti fraction (1/10 < 1/4).","Decimal: 0.5 = 1/2, 0.25 = 1/4, 0.75 = 3/4.","Quiz will ask: ratio share, average, fraction compare. Pehle total, phir hissa."],
+4:["Analogy matlab rishta (relation). Book : Read :: Pen : Write — cheez aur uska kaam.","Common links: opposite (hot:cold), part-whole (wheel:car), worker-tool (doctor:stethoscope), degree (warm:hot), place (teacher:school).","Pehle pehle pair ka rishta ek jumle mein bolo, phir wohi rishta doosre pair par lagao.","Quiz will ask: word pairs. Ghalat options aksar sirf topic se milte hain, rishte se nahi."],
+5:["Essay ke 2 hisse hain USAT mein, English ya Urdu — jo asaan lage woh chuno.","Outline = sirf points ki list: intro (topic kya hai), 3 body points, conclusion (aakhri baat).","Pehle outline banao, phir likho. Bina outline essay bhatak jata hai.","Har paragraph ek idea. Chhote jumle, saaf likhai.","Quiz will ask: essay words/structure (intro, conclusion, paragraph). Aaj sirf outline practice hai."],
+6:["Subject check matlab pehle dekho kahan khade ho — ye marks ke liye nahi, map ke liye hai.","Science basics: H2O = pani, CPU = computer ka dimagh, force ki unit = newton.","Pakistan: capital Islamabad, azadi 1947, pehle PM Liaquat Ali Khan.","Jo na aaye, guess karo aur note karo — wohi tumhari study list hai.","Quiz will ask: science, computer, Pakistan basics. Score kam ho to ghabrana nahi, ye Day 6 hai."],
+7:["Mini-mock = chhota test, time ke saath. Asli paper ki practice.","Rule: ek sawal par 1 minute se zyada nahi. Mushkil lage to guess, nishan lagao, aage barho.","Pehle asaan sawal khatam karo, mushkil aakhir mein.","Quiz will ask: English + maths mix. Score se zyada important: time mein khatam karna."],
+8:["Reading comprehension: pehle sawal parho, phir passage mein jawab dhoondo. Poora passage slow na parho.","Har jawab passage ki kisi line se sabit hota hai — apni marzi ka jawab nahi.","Main idea = poora passage kis baare mein hai, ek jumle mein.","Quiz will ask: passage se fact, main idea, word meaning. Line dhoondo, jawab wahi hai."],
+9:["Algebra: x ek chhupa number hai. x+7=17 matlab x=10 (7 doosri taraf gaya to minus).","Jo operation ek taraf, ulta operation doosri taraf: + ka ulta −, × ka ulta ÷.","Function f(x) matlab x daalo, jawab nikalo. f(2)=2x+1 ho to f(2)=5.","Quiz will ask: x ki value, simple function. Har step rough paper par likho."],
+10:["Subject deep day: ek subject ko gehra parho, topic by topic.","Pehle formulas/definitions list banao, phir MCQs. Jo galat ho, usi topic ko dobara parho.","Ek topic khatam = tick. Chhote hisse, roz progress.","Quiz will ask: tumhare subject basics. Galat jawab = kal ka lesson."],
+11:["Geometry: triangle ke angles ka total 180°. Square/rectangle 360°.","Area: rectangle = length × width. Square = side × side. Perimeter = chaaron taraf ka total.","Circle: radius = center se kinara, diameter = radius × 2.","Pythagoras: right triangle mein a²+b²=c² (3-4-5 mashhoor hai).","Quiz will ask: angles, area, perimeter. Figure bana kar solve karo."],
+12:["Timed verbal: asli pace = 75 MCQs / 100 minutes, yani takreeban 80 seconds per sawal.","English mein pehle woh sawal jo foran aata hai; lamba sawal chhoro, wapas aao.","Synonym/antonym mein jo word bilkul na pata ho, woh option pehle kaato jo bilkul ulta lage.","Quiz will ask: full verbal mix time ke saath. Speed + accuracy dono."],
+13:["Do subjects ek din: pehle ek, break, phir doosra. Mix karne se yaad mazboot hoti hai.","Har subject ke 5 mushkil points likho — yehi revision list hai.","Quiz will ask: dono subjects ke basics. Section-wise score dekho, kamzor wala pehchano."],
+14:["Full mock: 75 MCQs — English 20, Maths/Reasoning 25, Subjects 30. 100 minutes.","Ye rehearsal hai, final nahi. Beech mein ek break allowed hai pehli dafa.","Score section-wise likho: verbal /20, quant /25, subjects /30.","Quiz will ask: sab mix. Aakhir mein sirf galat wale review karo."],
+15:["Equations: dono taraf barabar. 2x=10 → x=5. 3x+6=21 → 3x=15 → x=5.","Pehle +/− wale number doosri taraf, phir ×/÷.","Word problem ko equation mein badlo: 'ek number ka double 20 hai' → 2x=20.","Quiz will ask: x nikalo. Jawab wapas equation mein daal kar check karo."],
+16:["Narrative essay = kahani. Shuru (kon, kahan), darmiyan (kya hua), aakhir (kya seekha).","Past tense zyada use hota hai kahani mein: went, saw, said.","Ek chhoti si asal yaad bhi kahani ban sakti hai — sach likhna asaan hota hai.","Quiz will ask: story structure aur tense. Outline pehle, kahani baad mein."],
+17:["Repair day: sab se kamzor subject/topic sirf. Ye din marks sab se zyada barhata hai.","Galat sawalon ki list se shuru karo — wohi asal syllabus hai tumhara.","Ek topic, phir usi ke MCQs, phir dobara wohi galat sawal.","Quiz will ask: kamzor area. Aaj sahi karna hi jeet hai."],
+18:["Statistics: mean = average, median = darmiyan wala number, mode = sab se zyada repeat.","Probability = chahiye wala ÷ total. Coin par head = 1/2. Dice par 6 = 1/6.","Data ko pehle chhote se bara sort karo, median asaan ho jata hai.","Quiz will ask: mean/median/mode, simple probability."],
+19:["Mental maths: 25×4=100, 50×2=100 — 100 banane wale pairs yaad karo, hisaab tez hota hai.","Word problem: pehle poochha kya hai, phir numbers, phir operation (+ − × ÷).","Estimate pehle: jawab takreeban kitna hona chahiye? Ghalat option foran kat jata hai.","Quiz will ask: timed word problems. Rough paper tez, jawab saaf."],
+20:["Decision day: Hungary apply ya nahi — aaj sirf faisla, parhai halki.","Dekho: documents, paisa, USAT score trend. Jo hai usi par faisla, khwahish par nahi.","Quiz halka hoga. Faisla likh lo taake dimagh khali ho parhai ke liye."],
+21:["Mock 3 + essay outline: pehle MCQs time par, phir essay ke sirf points.","Mock mein wohi ghalti dobara na ho jo Mock 2 mein hui — apni galat list yaad rakho.","Quiz will ask: full mix. Score trend dekho: Mock1 → Mock2 → Mock3."],
+22:["Deadline day halka rakho: sirf revision, naya kuch nahi.","Apni lists parho: words, formulas, essay outlines.","Quiz halka. Neend aur sakoon bhi tayyari hai."],
+23:["Repair: Mock 2 ka sab se kamzor section. Sirf wohi.","Pehle 5 galat sawal dobara karo — ab sahi hon to samjho seekh liya.","Quiz will ask: kamzor section. Section score pehle se behtar = progress."],
+24:["Dono essays timed: total takreeban 400 words, 40 minutes.","Har essay: 5 min outline, 15 min likhai. Outline bina likhna mana hai aaj.","Chhote jumle, saaf handwriting, har paragraph ek idea.","Quiz will ask: essay structure. Asli practice likhna hai."],
+25:["Pace training: paper speed par verbal + quant. 80 seconds per sawal ka hisaab.","Mushkil sawal par atko mat — guess, mark, move. Wapas time bache to aao.","Quiz will ask: mix timed. Khatam karna pehli jeet hai."],
+26:["Subject sprint: 30 MCQs timed, ek hi subject gehra.","Formula sheet dimagh mein: pehle yaad karo, phir sawal.","Quiz will ask: subject basics tez pace par."],
+27:["Full rehearsal: Part I (75 MCQs) + Part II (2 essays) — asli din jaisa.","Time, break, rough paper — sab asli jaisa rakho.","Score section-wise. Ye aakhri bara test hai, is ke baad sirf review.","Quiz will ask: sab kuch. Thakan bhi practice hai."],
+28:["Review only: sirf galat sawal aur apni lists. Naya topic nahi.","Har galat sawal ka sahi method ek line mein bolo.","Quiz will ask: purane type ke sawal. Ab sahi = pakka yaad."],
+29:["Confidence mock: English + maths, halka aur tez.","Maqsad score nahi, confidence: jo aata hai woh pakka karo.","Quiz will ask: mix. Aaram se, time par khatam karo."],
+30:["Finish line: lists final, registration check, agla step clear.","Jo seekha woh likha hua hai: words, formulas, outlines, galat list.","Quiz halka final. 30 din poore — yehi consistency hai jo tum chahte thay."]
+};
+
   function render(){
     streamNote.textContent = STREAMS[stream].note;
     var html = "", dayNum = 0;
@@ -550,6 +584,10 @@
         html += '<div class="daybody"><ul>';
         day.tasks.forEach(function(t){ html += '<li>'+esc(fill(t))+'</li>'; });
         html += '</ul><p class="note">'+esc(fill(day.note))+'</p>';
+        var les=LESSONS[dayNum]||[];
+        if(les.length){html += '<details class="lesson"><summary>📖 Learn first — lesson points (parho, phir test)</summary><ol>';
+          les.forEach(function(p){html += '<li>'+esc(p)+'</li>';});
+          html += '</ol><p class="note">Lesson parh liya? Ab neeche test start karo — sawal isi lesson se aayenge.</p></details>';}
         html += '<div class="actions">';
         html += '<button type="button" class="btn primary" data-start-test data-day="'+dayNum+'" data-tag="'+day.tag+'" data-focus="'+esc(fill(day.focus))+'">Start test here</button>';
         html += '<button type="button" class="btn ghost" data-copy="report" data-day="'+dayNum+'">Copy score report</button>';
